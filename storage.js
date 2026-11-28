@@ -84,3 +84,25 @@ function removerChamado(id) {
 function limparTodosChamados() {
     localStorage.removeItem(CHAVE_STORAGE);
 }
+/*
+Atualiza a descrição e a prioridade de um chamado existente.
+@param {Number} id
+@param {String} novaDescricao
+@param {String} novaPrioridade
+@returns {Boolean} true se encontrou e atualizou, false caso contrário
+*/
+function atualizarChamado(id, novaDescricao, novaPrioridade) {
+    const chamados = listaChamados();
+    const chamado = chamados.find((c) => c.id === id);
+
+    if (!chamado) {
+        console.warn(`Chamado com id ${id} não encontrado para edição.`);
+        return false;
+    }
+
+    chamado.descricao = novaDescricao;
+    chamado.prioridade = novaPrioridade;
+    
+    salvarListaCompleta(chamados);
+    return true;
+}
