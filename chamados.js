@@ -1,3 +1,7 @@
+/*
+* chamados.js
+* Camada de interface - tela de listagem (chamados.html)
+*/
 
 const containerLista = document.getElementById("lista-chamados");
 const mensagemVazia = document.getElementById("mensagem-vazia");
@@ -49,27 +53,35 @@ function criarCartaoChamado(chamado) {
             <span><strong>Setor:</strong> ${chamado.setor}</span>
             <span><strong>Aberto em:</strong> ${dataFormatada}</span>
         </div>
-
-        <div class="rodape-chamado" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #dde2d8; padding-top: 12px; margin-top: 12px;">
-            <button class="botao-excluir" data-id="${chamado.id}" style="background: #B5502F; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 13px;">Excluir</button>
-
+    
+        <div class="rodape-chamado" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #dde2d8; padding-top: 12px; margin-top: 12px; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; gap: 6px;">
+                <button class="botao-editar" data-id="${chamado.id}" style="background: #2C5E4F; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 13px;">Editar</button>
+                <button class="botao-excluir" data-id="${chamado.id}" style="background: #B5502F; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 13px;">Excluir</button>
+            </div>
+            
             <div style="display: flex; align-items: center; gap: 8px;">
                 <label class="rotulo-status" for="status-${chamado.id}">Status:</label>
                 <select class="select-status" id="status-${chamado.id}" data-id="${chamado.id}">
                     ${STATUS_DISPONIVEIS.map(
                         (status) => `<option value="${status}" ${status.toLowerCase() === chamado.status.toLowerCase() ? "selected" : ""}>${status}</option>`
-                    ).join("")}
+                    ).join("")} 
                 </select>
             </div>
         </div>
     `;
 
+    // Evento de mudar status
     const seletorStatus = cartao.querySelector(".select-status");
     seletorStatus.addEventListener("change", aoMudarStatus);
 
-
+    // Evento do botão excluir
     const botaoExcluir = cartao.querySelector(".botao-excluir");
     botaoExcluir.addEventListener("click", aoExcluirChamado);
+
+    // Evento do botão editar
+    const botaoEditar = cartao.querySelector(".botao-editar");
+    botaoEditar.addEventListener("click", () => aoEditarChamado(chamado));
 
     return cartao;
 }
@@ -89,7 +101,7 @@ function aoMudarStatus(evento) {
 
 function aoExcluirChamado(evento) {
     const id = Number(evento.target.dataset.id);
-
+    
     const confirmar = confirm(`Tem certeza que deseja excluir o chamado #${id}?`);
     if (!confirmar) return;
 
@@ -97,6 +109,32 @@ function aoExcluirChamado(evento) {
 
     if (!sucesso) {
         alert("Não foi possível excluir o chamado.");
+        return;
+    }
+
+    renderizarLista();
+}
+
+function aoEditarChamado(chamado) {
+    const novaDescricao = prompt("Edite a descrição do chamado:", chamado.descricao);
+    if (novaDescricao === null || novaDescricao.trim() === "") return;
+
+    const novaPrioridade = prompt("Edite a prioridade (Baixa, Média ou Alta):", chamado.prioridade);
+    if (novaPrioridade === null || novaPrioridade.trim() === "") return;
+
+    const prioridadesValidas = ["baixa", "média", "alta"];
+    if (!prioridadesValidas.includes(novaPrioridade.trim().toLowerCase())) {
+        alert("Prioridade inválida! Digite apenas: Baixa, Média ou Alta.");
+        return;
+    }
+
+    // Capitaliza a primeira letra (ex: "alta" -> "Alta")
+    const prioridadeFormatada = novaPrioridade.trim().charAt(0).toUpperCase() + novaPrioridade.trim().slice(1).toLowerCase();
+
+    const sucesso = atualizarChamado(chamado.id, novaDescricao.trim(), prioridadeFormatada);
+
+    if (!sucesso) {
+        alert("Não foi possível editar o chamado.");
         return;
     }
 
