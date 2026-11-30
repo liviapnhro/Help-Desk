@@ -14,27 +14,29 @@
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
     font-family: 'Inter', system-ui, sans-serif;
     background: var(--fundo);
     color: var(--tinta);
+    min-height: 100vh;
 }
 
 h1, .topo-marca {
     font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 }
 
-/* Topo */
+/* Topo / Navbar */
 .topo {
     background: var(--superficie);
     border-bottom: 1px solid var(--linha);
 }
 
 .topo-conteudo {
-    max-width: 720px;
+    max-width: 900px;
     margin: 0 auto;
     padding: 18px 24px;
     display: flex;
@@ -45,11 +47,11 @@ h1, .topo-marca {
 .topo-marca {
     font-size: 18px;
     font-weight: 700;
-    letter-spacing: -0.01em;
 }
 
 .topo-nav {
     display: flex;
+    align-items: center;
     gap: 24px;
 }
 
@@ -69,37 +71,37 @@ h1, .topo-marca {
 
 /* Conteudo principal */
 .conteudo {
-    max-width: 720px;
+    max-width: 900px;
     margin: 0 auto;
     padding: 40px 24px 80px;
 }
 
-.cartao {
+/* Cartões e Blocos centralizados (Formulários e Login) */
+.cartao, .bloco-glass {
     background: var(--superficie);
     border: 1px solid var(--linha);
-    border-radius: 10px;
-    padding: 40px;
+    border-radius: 12px;
+    padding: 32px;
     margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 h1 {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 600;
-    margin: 0 0 8px;
-    letter-spacing: -0.01em;
+    margin-bottom: 8px;
 }
 
 .subtitulo {
-    margin: 0 0 32px;
+    margin-bottom: 24px;
     color: var(--tinta-suave);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.5;
-    max-width: 50ch;
 }
 
-/* Formulario */
+/* Formulários */
 .campo {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 label {
@@ -131,69 +133,57 @@ textarea {
     resize: vertical;
 }
 
-/* Botao */
-.botao-principal {
+/* Botões */
+.botao-principal, button[type="submit"] {
     width: 100%;
-    padding: 13px;
+    padding: 12px;
     background: var(--tinta);
     color: var(--superficie);
     border: none;
     border-radius: 7px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
     margin-top: 8px;
 }
 
-.botao-principal:hover {
+.botao-principal:hover, button[type="submit"]:hover {
     background: #2a3644;
 }
 
-/* Mensagem de status */
-.mensagem-status {
-    min-height: 20px;
-    margin: 16px 0 0;
-    font-size: 14px;
-    font-weight: 500;
+/* Listagem de Chamados */
+.lista-chamados {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.mensagem-status.sucesso {
-    color: var(--sinal);
-}
-
-.mensagem-status.erro {
-    color: var(--alerta);
-}
-
-/* Cartoes de Chamados */
 .cartao-chamado {
     background: var(--superficie);
     border: 1px solid var(--linha);
     border-radius: 10px;
-    padding: 24px;
-    margin-bottom: 16px;
+    padding: 20px;
 }
 
 .cartao-chamado-topo {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .numero-chamado {
     font-weight: 700;
     color: var(--tinta-suave);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .badge-prioridade {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     padding: 4px 10px;
     border-radius: 20px;
-    background: #E2E8F0;
 }
 
 .badge-prioridade.alta { background: #FEE2E2; color: #991B1B; }
@@ -201,45 +191,158 @@ textarea {
 .badge-prioridade.baixa { background: #ECFDF5; color: #065F46; }
 
 .titulo-chamado {
-    font-size: 18px;
-    margin: 0 0 8px;
+    font-size: 16px;
+    margin-bottom: 6px;
 }
 
 .descricao-chamado {
     font-size: 14px;
     color: var(--tinta-suave);
-    margin: 0 0 16px;
-    line-height: 1.5;
+    margin-bottom: 14px;
+    line-height: 1.4;
 }
 
 .detalhes-chamado {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--tinta-suave);
-    margin-bottom: 16px;
     border-top: 1px solid var(--linha);
-    padding-top: 12px;
+    padding-top: 10px;
+    margin-bottom: 12px;
 }
 
-.rodape-chamado {
+/* Rodapé do cartão de chamado (Botões Editar/Excluir e Status) */
+.acoes-chamado {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: flex-end;
-    gap: 12px;
     border-top: 1px solid var(--linha);
     padding-top: 12px;
+    gap: 12px;
+}
+
+.grupo-botoes-acao {
+    display: flex;
+    gap: 8px;
+}
+
+.botao-editar {
+    background: var(--foco);
+    color: var(--superficie);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.botao-editar:hover {
+    background: #235447;
+}
+
+.botao-excluir {
+    background: var(--alerta);
+    color: var(--superficie);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.botao-excluir:hover {
+    background: #964024;
+}
+
+.botao-sair {
+    background: transparent;
+    color: var(--alerta);
+    border: 1px solid var(--alerta);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.botao-sair:hover {
+    background: #FEE2E2;
 }
 
 .select-status {
     width: auto;
-    padding: 6px 12px;
+    padding: 6px 10px;
+    font-size: 12px;
 }
 
-/* Responsivo */
-@media (max-width: 560px) {
-    .cartao {
-        padding: 24px;
-    }
+.mensagem-status {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+.mensagem-status.sucesso { color: var(--sinal); }
+.mensagem-status.erro { color: var(--alerta); }
+
+/* Modo de Edição Inline no Cartão */
+.cartao-chamado.modo-edicao {
+    border-color: var(--foco);
+    background: #fafbfc;
+}
+
+.cartao-chamado.modo-edicao textarea,
+.cartao-chamado.modo-edicao select {
+    margin-bottom: 10px;
+}
+
+/* Caixa de Confirmação de Exclusão Inline (Sem usar o confirm() do navegador) */
+.confirmacao-exclusao {
+    background: #FEE2E2;
+    border: 1px solid #FCA5A5;
+    padding: 12px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #991B1B;
+    font-weight: 500;
+}
+
+.grupo-botoes-confirma {
+    display: flex;
+    gap: 8px;
+}
+
+.botao-sim-excluir {
+    background: #DC2626;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.botao-sim-excluir:hover {
+    background: #B91C1C;
+}
+
+.botao-nao-excluir {
+    background: #FFFFFF;
+    color: #374151;
+    border: 1px solid #D1D5DB;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.botao-nao-excluir:hover {
+    background: #F3F4F6;
 }

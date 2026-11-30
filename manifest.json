@@ -1,5 +1,5 @@
 {
-  "name": "Help Desk Escolar",
+  "name": "Help Desk",
   "short_name": "HelpDesk",
   "description": "Sistema de abertura e acompanhamento de chamados escolares",
   "start_url": "./index.html",

@@ -54,14 +54,14 @@ function criarCartaoChamado(chamado) {
             <span><strong>Aberto em:</strong> ${dataFormatada}</span>
         </div>
     
-        <div class="rodape-chamado" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #dde2d8; padding-top: 12px; margin-top: 12px; flex-wrap: wrap; gap: 8px;">
-            <div style="display: flex; gap: 6px;">
-                <button class="botao-editar" data-id="${chamado.id}" style="background: #2C5E4F; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 13px;">Editar</button>
-                <button class="botao-excluir" data-id="${chamado.id}" style="background: #B5502F; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 13px;">Excluir</button>
+        <div class="acoes-chamado">
+            <div class="grupo-botoes-acao">
+                <button class="botao-editar" data-id="${chamado.id}">Editar</button>
+                <button class="botao-excluir" data-id="${chamado.id}">Excluir</button>
             </div>
             
             <div style="display: flex; align-items: center; gap: 8px;">
-                <label class="rotulo-status" for="status-${chamado.id}">Status:</label>
+                <label class="rotulo-status" for="status-${chamado.id}" style="margin: 0; font-size: 13px;">Status:</label>
                 <select class="select-status" id="status-${chamado.id}" data-id="${chamado.id}">
                     ${STATUS_DISPONIVEIS.map(
                         (status) => `<option value="${status}" ${status.toLowerCase() === chamado.status.toLowerCase() ? "selected" : ""}>${status}</option>`
@@ -75,15 +75,95 @@ function criarCartaoChamado(chamado) {
     const seletorStatus = cartao.querySelector(".select-status");
     seletorStatus.addEventListener("change", aoMudarStatus);
 
-    // Evento do botão excluir
+    // Evento do botão excluir (Abre caixa inline de confirmação)
     const botaoExcluir = cartao.querySelector(".botao-excluir");
-    botaoExcluir.addEventListener("click", aoExcluirChamado);
+    botaoExcluir.addEventListener("click", () => mostrarConfirmacaoExclusao(cartao, chamado));
 
-    // Evento do botão editar
+    // Evento do botão editar (Abre formulário inline no próprio cartão)
     const botaoEditar = cartao.querySelector(".botao-editar");
-    botaoEditar.addEventListener("click", () => aoEditarChamado(chamado));
+    botaoEditar.addEventListener("click", () => iniciarEdicaoInline(cartao, chamado));
 
     return cartao;
+}
+
+function mostrarConfirmacaoExclusao(cartao, chamado) {
+    // Evita duplicar se já estiver aberto
+    if (cartao.querySelector(".confirmacao-exclusao")) return;
+
+    const divConfirmacao = document.createElement("div");
+    divConfirmacao.className = "confirmacao-exclusao";
+    divConfirmacao.innerHTML = `
+        <span>Excluir chamado #${chamado.id}?</span>
+        <div class="grupo-botoes-confirma">
+            <button class="botao-sim-excluir">Sim, excluir</button>
+            <button class="botao-nao-excluir">Cancelar</button>
+        </div>
+    `;
+
+    divConfirmacao.querySelector(".botao-sim-excluir").addEventListener("click", () => {
+        const sucesso = removerChamado(chamado.id);
+        if (sucesso) {
+            renderizarLista();
+        } else {
+            alert("Não foi possível excluir o chamado.");
+        }
+    });
+
+    divConfirmacao.querySelector(".botao-nao-excluir").addEventListener("click", () => {
+        divConfirmacao.remove();
+    });
+
+    cartao.appendChild(divConfirmacao);
+}
+
+function iniciarEdicaoInline(cartao, chamado) {
+    cartao.classList.add("modo-edicao");
+
+    cartao.innerHTML = `
+        <div class="cartao-chamado-topo">
+            <span class="numero-chamado">Editando #${chamado.id}</span>
+        </div>
+
+        <div class="campo" style="margin-bottom: 12px;">
+            <label>Editar Descrição</label>
+            <textarea id="input-edit-desc-${chamado.id}" rows="3">${chamado.descricao}</textarea>
+        </div>
+
+        <div class="campo" style="margin-bottom: 16px;">
+            <label>Editar Prioridade</label>
+            <select id="input-edit-prio-${chamado.id}">
+                <option value="Baixa" ${chamado.prioridade === "Baixa" ? "selected" : ""}>Baixa</option>
+                <option value="Média" ${chamado.prioridade === "Média" ? "selected" : ""}>Média</option>
+                <option value="Alta" ${chamado.prioridade === "Alta" ? "selected" : ""}>Alta</option>
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+            <button class="botao-nao-excluir" id="btn-canc-edicao-${chamado.id}">Cancelar</button>
+            <button class="botao-principal" id="btn-salv-edicao-${chamado.id}" style="width: auto; padding: 6px 16px; margin: 0;">Salvar Alterações</button>
+        </div>
+    `;
+
+    document.getElementById(`btn-canc-edicao-${chamado.id}`).addEventListener("click", () => {
+        renderizarLista();
+    });
+
+    document.getElementById(`btn-salv-edicao-${chamado.id}`).addEventListener("click", () => {
+        const novaDescricao = document.getElementById(`input-edit-desc-${chamado.id}`).value.trim();
+        const novaPrioridade = document.getElementById(`input-edit-prio-${chamado.id}`).value;
+
+        if (!novaDescricao) {
+            alert("A descrição não pode ficar vazia.");
+            return;
+        }
+
+        const sucesso = atualizarChamado(chamado.id, novaDescricao, novaPrioridade);
+        if (sucesso) {
+            renderizarLista();
+        } else {
+            alert("Não foi possível atualizar o chamado.");
+        }
+    });
 }
 
 function aoMudarStatus(evento) {
@@ -91,53 +171,10 @@ function aoMudarStatus(evento) {
     const novoStatus = evento.target.value;
 
     const sucesso = atualizarStatus(id, novoStatus);
-
     if (!sucesso) {
         alert("Não foi possível atualizar o status desse chamado.");
         return;
     }
-    renderizarLista();
-}
-
-function aoExcluirChamado(evento) {
-    const id = Number(evento.target.dataset.id);
-    
-    const confirmar = confirm(`Tem certeza que deseja excluir o chamado #${id}?`);
-    if (!confirmar) return;
-
-    const sucesso = removerChamado(id);
-
-    if (!sucesso) {
-        alert("Não foi possível excluir o chamado.");
-        return;
-    }
-
-    renderizarLista();
-}
-
-function aoEditarChamado(chamado) {
-    const novaDescricao = prompt("Edite a descrição do chamado:", chamado.descricao);
-    if (novaDescricao === null || novaDescricao.trim() === "") return;
-
-    const novaPrioridade = prompt("Edite a prioridade (Baixa, Média ou Alta):", chamado.prioridade);
-    if (novaPrioridade === null || novaPrioridade.trim() === "") return;
-
-    const prioridadesValidas = ["baixa", "média", "alta"];
-    if (!prioridadesValidas.includes(novaPrioridade.trim().toLowerCase())) {
-        alert("Prioridade inválida! Digite apenas: Baixa, Média ou Alta.");
-        return;
-    }
-
-    // Capitaliza a primeira letra (ex: "alta" -> "Alta")
-    const prioridadeFormatada = novaPrioridade.trim().charAt(0).toUpperCase() + novaPrioridade.trim().slice(1).toLowerCase();
-
-    const sucesso = atualizarChamado(chamado.id, novaDescricao.trim(), prioridadeFormatada);
-
-    if (!sucesso) {
-        alert("Não foi possível editar o chamado.");
-        return;
-    }
-
     renderizarLista();
 }
 
