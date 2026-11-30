@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Help Desk Escolar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a8a">
+</head>
+<body>
+    <main class="container" style="max-width: 420px; margin-top: 80px;">
+        <section class="bloco-glass">
+            <h1>Help Desk Escolar</h1>
+            <p style="margin-bottom: 20px; opacity: 0.9;">Acesse sua conta para gerenciar os chamados.</p>
+
+            <form id="form-login">
+                <label for="email">E-mail institucional</label>
+                <input type="email" id="email" placeholder="ex: suporte@escola.edu.br" required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Digite sua senha" required>
+
+                <p id="erro-login" style="color: #dc2626; font-size: 14px; margin-bottom: 12px;" hidden></p>
+
+                <button type="submit" style="width: 100%;">Entrar</button>
+            </form>
+
+            <p style="margin-top: 16px; font-size: 13px; text-align: center; opacity: 0.8;">
+                Acesso padrão de teste: <strong>admin@escola.com</strong> | Senha: <strong>1234</strong>
+            </p>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>
