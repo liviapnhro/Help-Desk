@@ -1,11 +1,11 @@
 {
-  "name": "Help Desk",
+  "name": "Help Desk Escolar",
   "short_name": "HelpDesk",
-  "description": "Sistema de abertura e acompanhamento de chamados escolares",
+  "description": "Sistema de gestão de chamados para escolas",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f6f0",
-  "theme_color": "#2C5E4F",
+  "background_color": "#0f172a",
+  "theme_color": "#3b82f6",
   "icons": [
     {
       "src": "icon-192.png",

@@ -41,3 +41,16 @@ function exibirMensagem(texto, tipo) {
     mensagemStatus.textContent = texto;
     mensagemStatus.className = "mensagem-status " + tipo;
 }
+
+// Registo do Service Worker para o PWA (Instalação)
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then((registo) => {
+                console.log('Service Worker registado com sucesso:', registo);
+            })
+            .catch((erro) => {
+                console.log('Erro ao registar o Service Worker:', erro);
+            });
+    });
+}
