@@ -20,7 +20,7 @@ function renderizarLista() {
 
     if (chamados.length === 0) {
         mensagemVazia.hidden = false;
-        mensagemVazia.textContent = "Nenhum chamado encontrado.";
+        mensagemVazia.textContent = "Nenhum chamado por aqui.";
         return;
     }
     mensagemVazia.hidden = true;
@@ -41,7 +41,7 @@ function criarCartaoChamado(chamado) {
 
     cartao.innerHTML = `
         <div class="cartao-chamado-topo">
-            <span class="numero-chamado">#${chamado.id}</span>
+            <span class="numero-chamado">${chamado.id}</span>
             <span class="badge-prioridade ${classePrioridade}">${chamado.prioridade}</span>
         </div>
 
@@ -93,9 +93,9 @@ function mostrarConfirmacaoExclusao(cartao, chamado) {
     const divConfirmacao = document.createElement("div");
     divConfirmacao.className = "confirmacao-exclusao";
     divConfirmacao.innerHTML = `
-        <span>Excluir chamado #${chamado.id}?</span>
+        <span>Excluir chamado ${chamado.id}?</span>
         <div class="grupo-botoes-confirma">
-            <button class="botao-sim-excluir">Sim, excluir</button>
+            <button class="botao-sim-excluir">Excluir</button>
             <button class="botao-nao-excluir">Cancelar</button>
         </div>
     `;

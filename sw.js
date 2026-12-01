@@ -3,7 +3,7 @@
 * Help Desk Escolar
 */
 
-const CACHE_NAME = "help-desk";
+const CACHE_NAME = "help-desk-v3";
 const ASSETS = [
     "./",
     "./index.html",
