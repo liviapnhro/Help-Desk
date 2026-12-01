@@ -33,3 +33,10 @@ function fazerLogout() {
     localStorage.removeItem(CHAVE_SESSAO);
     window.location.href = "login.html";
 }
+
+// Registo do Service Worker para permitir instalar o app em qualquer tela
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+}
